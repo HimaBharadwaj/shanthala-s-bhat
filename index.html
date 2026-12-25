@@ -160,7 +160,7 @@ const upd=()=>{const i=pf.getCurrentPageIndex(),N=pf.getPageCount(),land=pf.getO
   $('#prev').disabled=i===0;$('#next').disabled=last;$('#prog').style.width=i/(N-1)*100+'%';
   $('#count').textContent=i===0?'Cover':last?'Back cover':land?`Pages ${i} to ${i+1}`:`Page ${i} of ${N-2}`;};
 const start=()=>{if(started)return;started=true;
-  pf=new St.PageFlip(book,{width:390,height:640,size:'stretch',minWidth:200,maxWidth:1100,minHeight:328,maxHeight:1805,showCover:true,usePortrait:true,maxShadowOpacity:.3,flippingTime:reduce?250:950,mobileScrollSupport:false,drawShadow:true,autoSize:true,swipeDistance:24,showPageCorners:false,clickEventForward:true});
+  pf=new St.PageFlip(book,{width:390,height:640,size:'stretch',minWidth:matchMedia('(max-aspect-ratio:1/1),(max-width:700px)').matches?Math.max(200,Math.floor(book.parentNode.offsetWidth*.6)):200,maxWidth:1100,minHeight:328,maxHeight:1805,showCover:true,usePortrait:true,maxShadowOpacity:.3,flippingTime:reduce?250:950,mobileScrollSupport:false,drawShadow:true,autoSize:true,swipeDistance:24,showPageCorners:false,clickEventForward:true});
   pf.loadFromHTML($$('#book .page'));scale();upd();
   pf.on('flip',()=>{upd();brushPage();});pf.on('update',scale);pf.on('changeOrientation',()=>{scale();upd();});pf.on('changeState',e=>{if(e.data!=='read')$('#hint').classList.remove('show');});
   /* cards and links open on a tap, and still let a swipe turn the page */
